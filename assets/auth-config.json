@@ -1,0 +1,6 @@
+{
+  "supabaseUrl": "https://toofxkyyxhgvnwpgeyvn.supabase.co",
+  "publishableKey": "",
+  "allowedClientIds": [],
+  "allowedCallbackOrigins": ["https://chatgpt.com"]
+}
