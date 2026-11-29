@@ -1,0 +1,6 @@
+{
+  "supabaseUrl": "https://toofxkyyxhgvnwpgeyvn.supabase.co",
+  "publishableKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRvb2Z4a3l5eGhndm53cGdleXZuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTY5MTc5MTIsImV4cCI6MjA3MjQ5MzkxMn0.dxcm-r6il816_YtCXENcvQatdx32NKlvsMcer6EVsQs",
+  "allowedClientIds": [],
+  "allowedCallbackOrigins": ["https://chatgpt.com"]
+}

@@ -1,0 +1,7 @@
+node_modules/
+test-results/
+playwright-report/
+.agents/
+skills-lock.json
+.env*
+!.env.example
