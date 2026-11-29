@@ -1,4 +1,4 @@
-import { createClient } from '@supabase/supabase-js';
+import { AuthClient } from '@supabase/auth-js';
 
 const root = new URL('../', import.meta.url);
 const byId = id => document.getElementById(id);
@@ -171,9 +171,15 @@ async function start() {
     if (!response.ok) throw new Error('接続設定を読み込めませんでした。時間をおいて再度お試しください。');
     config = await response.json();
     if (!Array.isArray(config.allowedClientIds) || !Array.isArray(config.allowedCallbackOrigins)) throw new Error('接続設定を確認できませんでした。');
-    client = createClient(config.supabaseUrl, config.publishableKey, {
-      auth: { storage: window.sessionStorage, storageKey: 'lanpraque-wordmemorizz-oauth', detectSessionInUrl: false, persistSession: true, autoRefreshToken: true },
-    });
+    client = { auth: new AuthClient({
+      url: `${config.supabaseUrl}/auth/v1`,
+      headers: { apikey: config.publishableKey },
+      storage: window.sessionStorage,
+      storageKey: 'lanpraque-wordmemorizz-oauth',
+      detectSessionInUrl: false,
+      persistSession: true,
+      autoRefreshToken: true,
+    }) };
     if (document.body.dataset.page === 'login') await loginPage();
     else await consentPage();
   } catch (error) {
