@@ -22,7 +22,8 @@ npm test
 
 ## 公開時の設定
 
-1. `assets/auth-config.json`の`publishableKey`にブラウザ公開用の`sb_publishable_`キー、`allowedClientIds`に事前登録したChatGPT用OAuthクライアントのIDを設定します。未設定時には接続を許可しません。
+1. `assets/auth-config.json`の`publishableKey`にブラウザ公開用の`sb_publishable_`キー、`allowedClientIds`に事前登録したChatGPT用OAuthクライアントのIDを設定します。`allowedCallbackUrls`にはその接続の正確なCallback URLを設定します。
+2. `connectionReady`は共有バックエンドの権限制御を適用・検証するまでfalseにします。キー・Client IDを設定しても、このフラグがtrueになるまでログインや許可処理を開始しません。
 2. Callback originは`https://chatgpt.com`のみ許可しています。ChatGPTの登録画面に別originが表示された場合、実際のURLを確認して設定とテストを更新してください。
 3. Supabaseの現在のSite URL `https://cestmag.github.io/lanapp-auth-pages/confirmed/`は変更しません。
 4. OAuth ServerのAuthorization Pathを`/oauth/consent/`に設定します。Supabase Authの実装はSite URL末尾の`/`を除去してこのパスを連結するため、`https://cestmag.github.io/lanapp-auth-pages/confirmed/oauth/consent/`へ遷移します。

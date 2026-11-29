@@ -33,6 +33,10 @@ function callbackUrl(value) {
   if (url.protocol !== 'https:' || url.username || url.password || !config.allowedCallbackOrigins.includes(url.origin)) {
     throw new Error('接続先を確認できません。ChatGPTから連携をやり直してください。');
   }
+  if (!config.allowedCallbackUrls?.some(value => {
+    const allowed = new URL(value);
+    return allowed.origin === url.origin && allowed.pathname === url.pathname;
+  })) throw new Error('登録された接続先と一致しません。ChatGPTから連携をやり直してください。');
   return url;
 }
 
@@ -170,6 +174,7 @@ async function start() {
     const response = await fetch(new URL('assets/auth-config.json', root), { cache: 'no-store', credentials: 'omit' });
     if (!response.ok) throw new Error('接続設定を読み込めませんでした。時間をおいて再度お試しください。');
     config = await response.json();
+    if (config.connectionReady !== true) throw new Error('現在、連携の設定を準備しています。しばらくしてからChatGPTで接続をやり直してください。');
     if (!Array.isArray(config.allowedClientIds) || !Array.isArray(config.allowedCallbackOrigins)) throw new Error('接続設定を確認できませんでした。');
     if (!config.publishableKey?.startsWith('sb_publishable_')) throw new Error('現在、連携の設定を準備しています。しばらくしてからChatGPTで接続をやり直してください。');
     client = { auth: new AuthClient({
