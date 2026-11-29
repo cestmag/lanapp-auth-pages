@@ -1,6 +1,8 @@
 {
   "supabaseUrl": "https://toofxkyyxhgvnwpgeyvn.supabase.co",
   "publishableKey": "sb_publishable_oH2SpOsVTdRjA5M4TzlwjQ_N7fGrLp_",
-  "allowedClientIds": [],
-  "allowedCallbackOrigins": ["https://chatgpt.com"]
+  "connectionReady": true,
+  "allowedClientIds": ["03e2d3e2-594b-4161-9ee1-e3ecccc21ba0"],
+  "allowedCallbackOrigins": ["https://chatgpt.com"],
+  "allowedCallbackUrls": ["https://chatgpt.com/connector/oauth/VIM65D8E8rH_"]
 }

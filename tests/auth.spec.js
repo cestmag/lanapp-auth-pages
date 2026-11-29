@@ -14,7 +14,7 @@ const session = { access_token: token, refresh_token: 'fake-refresh-token', expi
 async function setup(page, { signedIn = true, details = {}, loginError = false, configPatch = {} } = {}) {
   const calls = [];
   let currentUser = user;
-  await page.route('**/assets/auth-config.json', route => route.fulfill({ json: { ...config, publishableKey: 'sb_publishable_browser-test', allowedClientIds: [clientId], ...configPatch } }));
+  await page.route('**/assets/auth-config.json', route => route.fulfill({ json: { ...config, publishableKey: 'sb_publishable_browser-test', connectionReady: true, allowedClientIds: [clientId], allowedCallbackUrls: [callback], ...configPatch } }));
   await page.route('https://chatgpt.com/**', route => route.fulfill({ contentType: 'text/html', body: '<h1>Returned to ChatGPT</h1>' }));
   await page.route('https://toofxkyyxhgvnwpgeyvn.supabase.co/**', async route => {
     const request = route.request();
@@ -96,6 +96,7 @@ for (const [name, details] of [
   ['different account', { user: { ...user, id: 'another-user' } }],
   ['different request', { authorization_id: 'another-request' }],
   ['unsafe callback', { redirect_uri: 'https://example.com/callback' }],
+  ['another ChatGPT connection callback', { redirect_uri: 'https://chatgpt.com/connector/oauth/someone-else' }],
 ]) test(`rejects ${name}`, async ({ page }) => {
   const { calls } = await setup(page, { details });
   await page.goto(`${root}oauth/consent/?authorization_id=${id}`);
@@ -151,6 +152,14 @@ test('the published empty client list cannot approve a connection', async ({ pag
 
 test('a missing publishable key fails closed without contacting Auth', async ({ page }) => {
   const { calls } = await setup(page, { signedIn: false, configPatch: { publishableKey: '' } });
+  await page.goto(`${root}login/?authorization_id=${id}`);
+  await expect(page.getByRole('status')).toContainText('設定を準備しています');
+  await expect(page.locator('#login-form')).toBeHidden();
+  expect(calls).toHaveLength(0);
+});
+
+test('the connection remains disabled until database permissions are ready', async ({ page }) => {
+  const { calls } = await setup(page, { signedIn: false, configPatch: { connectionReady: false } });
   await page.goto(`${root}login/?authorization_id=${id}`);
   await expect(page.getByRole('status')).toContainText('設定を準備しています');
   await expect(page.locator('#login-form')).toBeHidden();
