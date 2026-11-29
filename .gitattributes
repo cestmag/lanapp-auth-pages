@@ -1,0 +1,4 @@
+* text=auto
+# The SDK contains intentional whitespace inside template literals. Do not
+# rewrite those strings when checking its generated browser bundle.
+assets/auth.js whitespace=-blank-at-eol

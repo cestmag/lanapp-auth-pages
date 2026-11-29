@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://toofxkyyxhgvnwpgeyvn.supabase.co; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>ログイン | WordMemorizz</title>
+  <link rel="stylesheet" href="../assets/auth.css">
+  <script type="module" src="../assets/auth.js"></script>
+</head>
+<body data-page="login">
+  <main>
+    <p class="brand">Lanpraque / WordMemorizz</p>
+    <section class="card" aria-labelledby="title">
+      <p class="eyebrow">アカウント連携</p>
+      <h1 id="title">WordMemorizzにログイン</h1>
+      <p class="muted">アプリで使っているアカウントでログインしてください。次の画面で連携先とアカウントを確認できます。</p>
+      <p id="status" class="status" role="status" aria-live="polite">接続情報を確認しています…</p>
+      <form id="login-form" hidden>
+        <label for="email">メールアドレス</label>
+        <input id="email" type="email" autocomplete="username" inputmode="email" maxlength="254" required>
+        <label for="password">パスワード</label>
+        <input id="password" type="password" autocomplete="current-password" maxlength="1024" required>
+        <button id="login-button" class="full" type="submit">ログインして次へ</button>
+      </form>
+      <p class="help">パスワードをチャットに送る必要はありません。この画面への入力はSupabaseの認証に使用します。</p>
+      <p class="help">パスワードを忘れた場合は、アプリのログイン画面から再設定してください。</p>
+      <noscript>ログインにはJavaScriptを有効にしてください。</noscript>
+    </section>
+    <footer><a href="../privacy-policy/">プライバシーポリシー</a><p>© 2026 Lanpraque</p></footer>
+  </main>
+</body>
+</html>

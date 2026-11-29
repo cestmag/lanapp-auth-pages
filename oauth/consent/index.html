@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://toofxkyyxhgvnwpgeyvn.supabase.co; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>連携の確認 | WordMemorizz</title>
+  <link rel="stylesheet" href="../../assets/auth.css">
+  <script type="module" src="../../assets/auth.js"></script>
+</head>
+<body data-page="consent">
+  <main>
+    <p class="brand">Lanpraque / WordMemorizz</p>
+    <section class="card" aria-labelledby="title">
+      <p class="eyebrow">アカウント連携</p>
+      <h1 id="title">WordMemorizzとの連携を確認</h1>
+      <p id="status" class="status" role="status" aria-live="polite">連携リクエストを確認しています…</p>
+      <div id="consent-details" hidden>
+        <p><strong id="client-name"></strong>から、WordMemorizzへの接続がリクエストされています。</p>
+        <div class="account"><small>連携するアカウント</small><strong id="account-email"></strong></div>
+        <p>この接続で利用する機能</p>
+        <ul><li>自分のWordMemorizzの単語リストを探す</li><li>選んだリストに単語と意味を追加する</li></ul>
+        <p id="scope-row" class="help" hidden>要求されている認証スコープ：<span id="scopes"></span></p>
+        <p class="help">接続先：<span id="callback-host"></span></p>
+        <p class="help">アプリでログインしているアカウントと同じか確認してください。</p>
+        <div class="actions"><button id="deny" type="button" class="secondary">キャンセル</button><button id="approve" type="button">連携を許可</button></div>
+      </div>
+      <button id="switch-account" class="link" type="button" hidden>別のアカウントでログイン</button>
+      <noscript>連携の確認にはJavaScriptを有効にしてください。</noscript>
+    </section>
+    <footer><a href="../../privacy-policy/">プライバシーポリシー</a><p>© 2026 Lanpraque</p></footer>
+  </main>
+</body>
+</html>
